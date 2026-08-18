@@ -1,3 +1,4 @@
+
 from fastapi import Depends, HTTPException, APIRouter
 from sqlmodel import Session, select
 from database import get_session
@@ -30,3 +31,10 @@ def register_user(
     session.commit()
     session.refresh(user)
     return user
+
+@router.get("/", response_model=list[UserRead])
+def list_users(
+        session: Session = Depends(get_session),
+):
+    users = session.exec(select(User)).all()
+    return users
