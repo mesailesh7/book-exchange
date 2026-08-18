@@ -9,19 +9,20 @@ class Book(SQLModel, table=True):
     price: int
     is_sold: bool = Field(default=False)
 
-    #Foreign key to user table
+    # Foreign key to user table
     user_id: int = Field(foreign_key='user.id')
     owner: Optional["User"] = Relationship(back_populates="books")
 
 
-#Request body for creating a book
+# Request body for creating a book
 class BookCreate(SQLModel):
     title: str
     author: str
     price: int
     user_id: int
 
-#response body
+
+# response body
 
 class BookRead(SQLModel):
     id: int
@@ -31,5 +32,12 @@ class BookRead(SQLModel):
     is_sold: bool
     user_id: int
 
+
+class BookUpdate(SQLModel):
+    price: Optional[int] = None
+    is_sold: Optional[bool] = None
+
+
 from models.user import User
+
 Book.model_rebuild()
